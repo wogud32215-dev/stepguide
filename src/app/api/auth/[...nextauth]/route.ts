@@ -1,4 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import type { NextRequest } from "next/server";
 
 import { getAuthHandlers } from "@/lib/auth/route-handlers";
 
@@ -16,12 +17,12 @@ async function resolveHandlers() {
   return getAuthHandlers();
 }
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   const handlers = await resolveHandlers();
   return handlers.GET(request);
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const handlers = await resolveHandlers();
   return handlers.POST(request);
 }
