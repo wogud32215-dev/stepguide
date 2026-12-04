@@ -62,7 +62,8 @@ export function useClickRelay(
       if (!sessionId) return;
       void fetch(`/api/click-relay?session=${encodeURIComponent(sessionId)}`)
         .then((res) => res.json())
-        .then((data: { click?: ClickPayload | null }) => {
+        .then((raw) => {
+          const data = raw as { click?: ClickPayload | null };
           const next = data.click ?? null;
           const prev = lastClickRef.current;
           if (next && (!prev || next.t !== prev.t)) {
