@@ -10,7 +10,8 @@ export default function HomePage() {
             새 튜토리얼 만들기
           </h1>
           <p className="text-sm text-muted-foreground">
-            로그인 없이 이 브라우저에만 저장됩니다.
+            로그인 없이 이 브라우저(IndexedDB)에만 저장됩니다. Google
+            로그인은 선택이며, 클라우드 동기화는 추후 제공됩니다.
           </p>
         </div>
         <StartActions />

@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 
+import { extensionStepCorsHeaders } from "@/lib/extension-api-cors";
 import { resolveExtensionStepStore } from "@/lib/extension-step-store/resolve-store";
 import { clampRect } from "@/lib/geometry";
 import type { Hotspot } from "@/types/tutorial";
@@ -15,17 +16,15 @@ type PostBody = {
   afterNavigation?: boolean;
 };
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
-
-export async function OPTIONS() {
-  return new Response(null, { status: 204, headers: corsHeaders });
+export async function OPTIONS(request: Request) {
+  return new Response(null, {
+    status: 204,
+    headers: extensionStepCorsHeaders(request),
+  });
 }
 
 export async function POST(request: Request) {
+  const corsHeaders = extensionStepCorsHeaders(request);
   await headers();
   let body: PostBody;
   try {
@@ -77,6 +76,7 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   await headers();
+  const corsHeaders = extensionStepCorsHeaders(request);
   const url = new URL(request.url);
   const sessionId = url.searchParams.get("session")?.trim();
   const after = Number(url.searchParams.get("after") ?? "0");

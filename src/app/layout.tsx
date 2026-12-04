@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { AppHeader } from "@/components/layout/app-header";
+import { AuthProvider } from "@/components/providers/auth-provider";
 import { ClickRelayListener } from "@/components/layout/click-relay-listener";
 import { StoreHydrator } from "@/components/layout/store-hydrator";
 import { Toaster } from "@/components/ui/sonner";
@@ -30,11 +31,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <StoreHydrator />
-        <ClickRelayListener />
-        <AppHeader />
-        <main className="flex flex-1 flex-col">{children}</main>
-        <Toaster position="bottom-right" />
+        <AuthProvider>
+          <StoreHydrator />
+          <ClickRelayListener />
+          <AppHeader />
+          <main className="flex flex-1 flex-col">{children}</main>
+          <Toaster position="bottom-right" />
+        </AuthProvider>
       </body>
     </html>
   );

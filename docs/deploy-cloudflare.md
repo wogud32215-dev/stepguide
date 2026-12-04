@@ -112,6 +112,7 @@ Cloudflare 쪽 **빌드**는 `npm run build:cf` (=`opennextjs-cloudflare build`)
 | 변수 | 노출 | 설명 |
 |------|------|------|
 | `NEXTJS_ENV` | Workers 빌드 | `production` 권장. Next `.env.production` 로딩에 사용 ([OpenNext 문서](https://opennext.js.org/cloudflare/get-started)) |
+| `NEXT_PUBLIC_SITE_URL` | 빌드·API | 공개 사이트 URL (슬래시 없이). 예: `https://stepguide.wogud32215.workers.dev` — `/api/extension/step` CORS·확장 팝업 기본값과 맞출 것 |
 | `NEXT_PUBLIC_EXTENSION_POLL_MS` | 클라이언트 | `/record` 확장 폴링 간격(ms). **미설정 시 프로덕션 500ms**, 개발 200ms. 200 이상 권장 |
 
 Cloudflare 빌드 설정 → **Environment variables** 에 추가합니다.
@@ -141,7 +142,8 @@ HTTPS는 Cloudflare가 자동 처리합니다.
 - [ ] Git 빌드가 `opennextjs-cloudflare build` 로 성공
 - [ ] `GET /api/extension/step?session=…` 이 빈 배열이 아닌 응답 (확장 POST 후)
 - [ ] `/record?mode=extension&session=…` 에서 스텝이 쌓이는지 확인
-- [ ] 확장 프로그램 StepGuide URL = 배포 도메인
+- [ ] `NEXT_PUBLIC_SITE_URL` = 배포 URL (예: `https://stepguide.wogud32215.workers.dev`)
+- [ ] 확장 프로그램 StepGuide URL = 배포 도메인 ([extension/README.md](../extension/README.md) 프로덕션 E2E)
 - [ ] (선택) `NEXT_PUBLIC_EXTENSION_POLL_MS=500` 설정
 
 ---

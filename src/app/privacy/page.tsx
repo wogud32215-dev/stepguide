@@ -76,8 +76,10 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          현재 회원 가입·Google 로그인은 제공하지 않으며, 별도 계정 정보는
-          수집하지 않습니다.
+          <strong className="text-foreground">Google 로그인(선택)</strong> 시
+          이름·이메일·프로필 사진은 Auth.js를 통해 Cloudflare D1에 OAuth 계정
+          연동용으로 저장됩니다. 로그인하지 않아도 게스트로 이용할 수
+          있습니다.
         </p>
       </Section>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FootprintsIcon, PlusIcon } from "lucide-react";
 
+import { AuthControls } from "@/components/layout/auth-controls";
 import { buttonVariants } from "@/components/ui/button";
 
 export function AppHeader() {
@@ -18,6 +19,7 @@ export function AppHeader() {
           >
             개인정보
           </Link>
+          <AuthControls />
           <Link href="/record" className={buttonVariants({ size: "sm" })}>
             <PlusIcon />
             새 튜토리얼

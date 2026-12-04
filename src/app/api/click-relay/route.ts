@@ -1,3 +1,4 @@
+import { clickRelayCorsHeaders } from "@/lib/extension-api-cors";
 import { parseClickPayload } from "@/lib/click-relay";
 
 type RelayBody = {
@@ -17,17 +18,15 @@ type RelayBody = {
 
 const store = new Map<string, string>();
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
-
-export async function OPTIONS() {
-  return new Response(null, { status: 204, headers: corsHeaders });
+export async function OPTIONS(request: Request) {
+  return new Response(null, {
+    status: 204,
+    headers: clickRelayCorsHeaders(request),
+  });
 }
 
 export async function POST(request: Request) {
+  const corsHeaders = clickRelayCorsHeaders(request);
   let body: RelayBody;
   try {
     body = (await request.json()) as RelayBody;
@@ -59,6 +58,7 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
+  const corsHeaders = clickRelayCorsHeaders(request);
   const sessionId = new URL(request.url).searchParams.get("session")?.trim();
   if (!sessionId) {
     return Response.json({ click: null }, { headers: corsHeaders });

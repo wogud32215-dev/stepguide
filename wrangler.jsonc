@@ -19,6 +19,14 @@
       "service": "stepguide"
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stepguide-auth",
+      "database_id": "<D1_DATABASE_ID>",
+      "migrations_dir": "migrations"
+    }
+  ],
   "kv_namespaces": [
     {
       "binding": "EXTENSION_RELAY",
