@@ -29,6 +29,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "diff": "^9.0.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
