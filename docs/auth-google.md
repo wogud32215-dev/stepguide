@@ -35,7 +35,9 @@ npm run db:migrate:local
 | `AUTH_SECRET` | Secret | `openssl rand -base64 32` 등 랜덤 문자열 |
 | `AUTH_GOOGLE_ID` | Secret | GCP OAuth 클라이언트 ID |
 | `AUTH_GOOGLE_SECRET` | Secret | GCP 클라이언트 시크릿 |
-| `AUTH_URL` | Variable (선택) | `https://stepguide.wogud32215.workers.dev` |
+| `AUTH_URL` | Variable (**권장**) | `https://stepguide.wogud32215.workers.dev` |
+
+Cloudflare **Secrets**는 빌드 시 번들에 포함되지 않습니다. Auth는 Worker `env`에서 읽습니다. Secrets 저장 후 **반드시 재배포**하세요.
 | `NEXT_PUBLIC_SITE_URL` | Variable | 동일 URL (CORS·확장과 맞춤) |
 
 로컬 개발 (`.dev.vars`, git에 비밀 넣지 말 것):

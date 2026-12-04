@@ -1,28 +1,33 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { NextRequest } from "next/server";
 
+import type { AuthBindings } from "@/lib/auth/auth-env";
+import { authBindingsFromEnv } from "@/lib/auth/auth-env";
 import { getAuthHandlers } from "@/lib/auth/route-handlers";
 
 export const dynamic = "force-dynamic";
 
-async function resolveHandlers() {
+async function resolveAuthContext(): Promise<{
+  bindings: AuthBindings;
+  db?: CloudflareEnv["DB"];
+}> {
   try {
     const { env } = await getCloudflareContext({ async: true });
-    if (env.DB) {
-      return getAuthHandlers(env.DB);
-    }
+    const bindings = authBindingsFromEnv(env as AuthBindings);
+    return { bindings, db: env.DB };
   } catch {
-    // `next dev` without bindings
+    return { bindings: authBindingsFromEnv(process.env) };
   }
-  return getAuthHandlers();
 }
 
 export async function GET(request: NextRequest) {
-  const handlers = await resolveHandlers();
+  const { bindings, db } = await resolveAuthContext();
+  const handlers = await getAuthHandlers(bindings, db);
   return handlers.GET(request);
 }
 
 export async function POST(request: NextRequest) {
-  const handlers = await resolveHandlers();
+  const { bindings, db } = await resolveAuthContext();
+  const handlers = await getAuthHandlers(bindings, db);
   return handlers.POST(request);
 }

@@ -1,6 +1,24 @@
 import NextAuth from "next-auth";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-import { authConfig } from "./auth-config";
+import type { AuthBindings } from "./auth-env";
+import { authBindingsFromEnv } from "./auth-env";
+import { createAuthConfig } from "./auth-config";
 
-/** Session read / signIn helpers (JWT, no D1 required per request). */
-export const { auth, signIn, signOut } = NextAuth(authConfig);
+async function loadBindings(): Promise<AuthBindings> {
+  try {
+    const { env } = await getCloudflareContext({ async: true });
+    return authBindingsFromEnv(env as AuthBindings);
+  } catch {
+    return authBindingsFromEnv(process.env);
+  }
+}
+
+/** Server Components / route에서 세션 조회 */
+export async function auth(
+  ...args: Parameters<ReturnType<typeof NextAuth>["auth"]>
+) {
+  const bindings = await loadBindings();
+  const { auth: authHandler } = NextAuth(createAuthConfig(bindings));
+  return authHandler(...args);
+}

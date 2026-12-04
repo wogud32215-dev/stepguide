@@ -3,6 +3,10 @@
 // Runtime types generated with workerd@1.20261129.1 2024-12-30 global_fetch_strictly_public,nodejs_compat
 interface __BaseEnv_CloudflareEnv {
 	DB: D1Database;
+	AUTH_SECRET: string;
+	AUTH_GOOGLE_ID: string;
+	AUTH_GOOGLE_SECRET: string;
+	AUTH_URL?: string;
 	EXTENSION_RELAY: KVNamespace;
 	IMAGES: ImagesBinding;
 	ASSETS: Fetcher;

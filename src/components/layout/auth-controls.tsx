@@ -42,7 +42,7 @@ export function AuthControls() {
           unoptimized
         />
       ) : null}
-      <span className="hidden max-w-[8rem] truncate text-sm text-muted-foreground sm:inline">
+      <span className="hidden max-w-32 truncate text-sm text-muted-foreground sm:inline">
         {user.name ?? user.email}
       </span>
       <button
