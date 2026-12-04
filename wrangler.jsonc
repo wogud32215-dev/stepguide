@@ -36,5 +36,8 @@
   ],
   "images": {
     "binding": "IMAGES"
+  },
+  "vars": {
+    "AUTH_URL": "https://stepguide.wogud32215.workers.dev"
   }
 }
