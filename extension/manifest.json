@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "StepGuide Recorder",
+  "version": "0.1.9",
+  "description": "클릭마다 스크린샷과 핫스팟을 StepGuide로 전송합니다.",
+  "permissions": ["tabs", "scripting", "storage"],
+  "host_permissions": ["<all_urls>", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "StepGuide Recorder"
+  }
+}

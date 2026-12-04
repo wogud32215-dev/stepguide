@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stepguide",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2024-12-30",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "stepguide"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "EXTENSION_RELAY",
+      "id": "81a87fac38cf4f61941aa702bdcebbc4",
+      "preview_id": "f3d8c852f2314015b5440d0dcdefe4d2"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  }
+}
