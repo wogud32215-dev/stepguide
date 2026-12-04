@@ -32,12 +32,20 @@ npm run db:migrate:local
 
 | 이름 | 종류 | 설명 |
 |------|------|------|
-| `AUTH_SECRET` | Secret | `openssl rand -base64 32` 등 랜덤 문자열 |
-| `AUTH_GOOGLE_ID` | Secret | GCP OAuth 클라이언트 ID |
-| `AUTH_GOOGLE_SECRET` | Secret | GCP 클라이언트 시크릿 |
-| `AUTH_URL` | Variable (**권장**) | `https://stepguide.wogud32215.workers.dev` |
+| `AUTH_SECRET` | **Worker** Secret | `openssl rand -base64 32` 등 랜덤 문자열 |
+| `AUTH_GOOGLE_ID` | **Worker** Secret | GCP OAuth 클라이언트 ID |
+| `AUTH_GOOGLE_SECRET` | **Worker** Secret | GCP 클라이언트 시크릿 |
+| `AUTH_URL` | `wrangler.jsonc` `vars` 또는 Variable | `https://stepguide.wogud32215.workers.dev` |
 
-Cloudflare **Secrets**는 빌드 시 번들에 포함되지 않습니다. Auth는 Worker `env`에서 읽습니다. Secrets 저장 후 **반드시 재배포**하세요.
+**Settings → Build → Build variables** 에 넣은 `AUTH_*` 는 CI 빌드에만 쓰이고, 런타임 [`/api/auth/status`](../src/app/api/auth/status/route.ts) 의 `workerEnv` 는 **그대로 false** 일 수 있습니다. 아래처럼 **Worker Secret**으로 등록하세요.
+
+```bash
+npx wrangler secret put AUTH_SECRET
+npx wrangler secret put AUTH_GOOGLE_ID
+npx wrangler secret put AUTH_GOOGLE_SECRET
+```
+
+Auth는 Worker `env`에서 읽습니다. `vars`(`AUTH_URL`) 변경은 Git 배포·재배포 후 반영됩니다.
 | `NEXT_PUBLIC_SITE_URL` | Variable | 동일 URL (CORS·확장과 맞춤) |
 
 로컬 개발 (`.dev.vars`, git에 비밀 넣지 말 것):
