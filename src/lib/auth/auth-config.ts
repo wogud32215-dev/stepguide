@@ -15,6 +15,8 @@ export function createAuthConfig(bindings?: AuthBindings): NextAuthConfig {
       Google({
         clientId,
         clientSecret,
+        // Google은 이메일 검증됨. 이전 실패 로그인으로 email만 남은 D1 row가 있으면 연동 허용.
+        allowDangerousEmailAccountLinking: true,
       }),
     ],
     trustHost: true,
