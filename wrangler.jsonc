@@ -23,7 +23,7 @@
     {
       "binding": "DB",
       "database_name": "stepguide-auth",
-      "database_id": "<D1_DATABASE_ID>",
+      "database_id": "960a5eb1-5337-45a0-ad7e-3d6033ed772f",
       "migrations_dir": "migrations"
     }
   ],
