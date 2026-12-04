@@ -11,6 +11,15 @@ export type AuthBindings = {
   AUTH_URL?: string;
 };
 
+export function authBindingsFromCloudflareEnv(env: CloudflareEnv): AuthBindings {
+  return authBindingsFromEnv({
+    AUTH_SECRET: env.AUTH_SECRET,
+    AUTH_GOOGLE_ID: env.AUTH_GOOGLE_ID,
+    AUTH_GOOGLE_SECRET: env.AUTH_GOOGLE_SECRET,
+    AUTH_URL: env.AUTH_URL,
+  });
+}
+
 export function authBindingsFromEnv(
   source: AuthBindings | NodeJS.ProcessEnv | undefined,
 ): AuthBindings {

@@ -1,16 +1,20 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-import { authBindingsFromEnv, readAuthEnvString } from "@/lib/auth/auth-env";
+import type { AuthBindings } from "@/lib/auth/auth-env";
+import {
+  authBindingsFromCloudflareEnv,
+  readAuthEnvString,
+} from "@/lib/auth/auth-env";
 
 export const dynamic = "force-dynamic";
 
 /** 값은 노출하지 않고, Secret/바인딩이 Worker에 붙었는지만 확인. */
 export async function GET() {
-  let worker: ReturnType<typeof authBindingsFromEnv> = {};
+  let worker: AuthBindings = {};
   let hasDb = false;
   try {
     const { env } = await getCloudflareContext({ async: true });
-    worker = authBindingsFromEnv(env as Record<string, string | undefined>);
+    worker = authBindingsFromCloudflareEnv(env);
     hasDb = Boolean(env.DB);
   } catch {
     worker = {};

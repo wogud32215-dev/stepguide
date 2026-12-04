@@ -2,13 +2,16 @@ import NextAuth from "next-auth";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 import type { AuthBindings } from "./auth-env";
-import { authBindingsFromEnv } from "./auth-env";
+import {
+  authBindingsFromCloudflareEnv,
+  authBindingsFromEnv,
+} from "./auth-env";
 import { createAuthConfig } from "./auth-config";
 
 async function loadBindings(): Promise<AuthBindings> {
   try {
     const { env } = await getCloudflareContext({ async: true });
-    return authBindingsFromEnv(env as AuthBindings);
+    return authBindingsFromCloudflareEnv(env);
   } catch {
     return authBindingsFromEnv(process.env);
   }
