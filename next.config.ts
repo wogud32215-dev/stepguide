@@ -2,8 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components are not stable on @opennextjs/cloudflare yet (HTTP 500 on Workers).
   turbopack: {
     rules: {
       "*.css": {

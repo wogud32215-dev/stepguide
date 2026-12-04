@@ -87,19 +87,19 @@ Cloudflare 쪽 **빌드**는 `npm run build:cf` (=`opennextjs-cloudflare build`)
 3. **프로젝트 루트**: 저장소 루트가 `stepguide/` 인 경우  
    - 루트 디렉터리를 `stepguide` 로 지정하거나  
    - 모노레포면 별도 프로젝트로 `stepguide` 만 연결
-4. **Build command**:
+4. **Build command** (⚠️ `npm run build` 만 쓰면 Workers에서 500 — OpenNext 필수):
 
    ```bash
-   npx opennextjs-cloudflare build
+   npm ci && npm run build:cf
    ```
 
-   또는 `npm ci && npm run build:cf`
-
-5. **Deploy command** (제공되는 경우):
+5. **Deploy command** (필드가 있으면 **반드시** 설정):
 
    ```bash
    npx opennextjs-cloudflare deploy
    ```
+
+   Deploy 없이 `next build`만 하면 `.open-next/worker.js` 가 갱신되지 않아 **Internal Server Error** 가 납니다.
 
 6. **Node.js 버전**: 20 이상
 
