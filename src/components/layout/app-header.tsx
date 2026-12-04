@@ -11,10 +11,18 @@ export function AppHeader() {
           <FootprintsIcon className="size-5 text-primary" />
           StepGuide
         </Link>
-        <Link href="/record" className={buttonVariants({ size: "sm" })}>
-          <PlusIcon />
-          새 튜토리얼
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/privacy"
+            className="hidden text-sm text-muted-foreground hover:text-foreground sm:inline"
+          >
+            개인정보
+          </Link>
+          <Link href="/record" className={buttonVariants({ size: "sm" })}>
+            <PlusIcon />
+            새 튜토리얼
+          </Link>
+        </div>
       </div>
     </header>
   );
