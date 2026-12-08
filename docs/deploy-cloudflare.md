@@ -75,6 +75,8 @@ npm run preview:cf
 | `npm run deploy:cf` | 로컬에서 빌드 후 `wrangler deploy` |
 | `npm run preview:cf` | 로컬 Workers 미리보기 |
 | `npm run cf-typegen` | `cloudflare-env.d.ts` 생성 |
+| `npm run db:migrate:local` | D1 로컬 마이그레이션 (`stepguide-auth`) |
+| `npm run db:migrate:remote` | D1 프로덕션 마이그레이션 |
 
 Cloudflare 쪽 **빌드**는 `npm run build:cf` (=`opennextjs-cloudflare build`) 를 사용합니다. 내부에서 `next build` 가 실행됩니다.
 
@@ -119,6 +121,8 @@ Cloudflare 빌드 설정 → **Environment variables** 에 추가합니다.
 
 **Workers KV**(`EXTENSION_RELAY`)는 env 문자열이 아니라 **`wrangler.jsonc` 바인딩**으로 연결합니다.
 
+**Google OAuth·D1 Auth** 는 [auth-google.md](./auth-google.md) 를 참고합니다. **클라우드 동기화용 R2·D1 튜토리얼 테이블** 은 [cloud-sync.md](./cloud-sync.md) (버킷 생성, `MEDIA` 바인딩, `npm run db:migrate:remote`).
+
 로컬 전용:
 
 - `.dev.vars` — Wrangler 로컬/프리뷰용 (비밀 없음, 저장소에 커밋 가능)
@@ -139,6 +143,7 @@ HTTPS는 Cloudflare가 자동 처리합니다.
 ## 7. 배포 후 체크리스트
 
 - [ ] `wrangler.jsonc` 에 실제 KV `id` / `preview_id` 입력
+- [ ] (동기화 사용 시) R2 `stepguide-media` + `npm run db:migrate:remote` ([cloud-sync.md](./cloud-sync.md))
 - [ ] Git 빌드가 `opennextjs-cloudflare build` 로 성공
 - [ ] `GET /api/extension/step?session=…` 이 빈 배열이 아닌 응답 (확장 POST 후)
 - [ ] `/record?mode=extension&session=…` 에서 스텝이 쌓이는지 확인
@@ -157,10 +162,20 @@ npm run deploy:cf
 
 ---
 
-## 9. 무료 플랜 참고
+## 9. R2 (스텝 이미지, 선택 동기화)
 
-- Workers + KV 무료 한도 내에서 운영 (일일 요청·KV 읽기/쓰기 제한은 [Cloudflare 요금표](https://developers.cloudflare.com/workers/platform/pricing/) 참고)
-- R2 증분 캐시는 **설정하지 않음** — 추가 스토리지 비용 없이 기본 구성 유지
+로그인 사용자 클라우드 동기화용 버킷 **`stepguide-media`**, 바인딩 **`MEDIA`**. 상세 절차는 [cloud-sync.md](./cloud-sync.md).
+
+```bash
+npx wrangler r2 bucket create stepguide-media
+```
+
+---
+
+## 10. 무료 플랜 참고
+
+- Workers + KV + D1 + R2 무료 한도 내에서 운영 ([Cloudflare 요금표](https://developers.cloudflare.com/workers/platform/pricing/) 참고)
+- OpenNext용 R2 증분 캐시는 **설정하지 않음**
 
 ---
 

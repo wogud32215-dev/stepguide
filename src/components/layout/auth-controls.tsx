@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { signIn, signOut, useSession } from "next-auth/react";
 
+import { CloudBackupButton } from "@/components/layout/cloud-backup";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +33,7 @@ export function AuthControls() {
   const { user } = session;
   return (
     <div className="flex items-center gap-2">
+      <CloudBackupButton />
       {user.image ? (
         <Image
           src={user.image}

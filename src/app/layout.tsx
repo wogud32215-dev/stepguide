@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { AppHeader } from "@/components/layout/app-header";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { ClickRelayListener } from "@/components/layout/click-relay-listener";
+import { CloudBackupAutoRunner } from "@/components/layout/cloud-backup";
 import { StoreHydrator } from "@/components/layout/store-hydrator";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <AuthProvider>
           <StoreHydrator />
+          <CloudBackupAutoRunner />
           <ClickRelayListener />
           <AppHeader />
           <main className="flex flex-1 flex-col">{children}</main>

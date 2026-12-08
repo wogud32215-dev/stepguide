@@ -3,11 +3,8 @@ import { create } from "zustand";
 
 import { clampRect } from "@/lib/geometry";
 import { createId } from "@/lib/id";
-import {
-  sortSummaries,
-  toSummary,
-  tutorialRepository as repo,
-} from "@/lib/storage/tutorial-repo";
+import { getTutorialRepository } from "@/lib/storage/tutorial-repository-client";
+import { sortSummaries, toSummary } from "@/lib/storage/tutorial-repo";
 import type {
   Hotspot,
   NewStepInput,
@@ -28,7 +25,7 @@ interface TutorialState {
   /** loadTutorial / createTutorial로 메모리에 올라온 문서 캐시 */
   tutorials: Record<string, Tutorial>;
 
-  init(): Promise<void>;
+  init(options?: { force?: boolean }): Promise<void>;
   loadTutorial(id: string): Promise<Tutorial | null>;
 
   createTutorial(input?: { title?: string; steps?: NewStepInput[] }): string;
@@ -103,7 +100,7 @@ function saveNow(id: string): Promise<void> {
 
   return enqueueWrite(async () => {
     const tutorial = useTutorialStore.getState().tutorials[id];
-    if (tutorial) await repo.saveTutorial(tutorial);
+    if (tutorial) await getTutorialRepository().saveTutorial(tutorial);
   });
 }
 
@@ -161,10 +158,14 @@ export const useTutorialStore = create<TutorialState>()((set, get) => {
     summaries: [],
     tutorials: {},
 
-    init() {
+    init(options) {
+      if (options?.force) {
+        initPromise = null;
+        set({ hydrated: false, summaries: [], tutorials: {} });
+      }
       if (!initPromise) {
         registerFlushListeners();
-        initPromise = repo
+        initPromise = getTutorialRepository()
           .loadIndex()
           .then((summaries) => set({ summaries, hydrated: true }))
           .catch((error) => {
@@ -180,7 +181,7 @@ export const useTutorialStore = create<TutorialState>()((set, get) => {
       const cached = get().tutorials[id];
       if (cached) return cached;
 
-      const tutorial = await repo.loadTutorial(id);
+      const tutorial = await getTutorialRepository().loadTutorial(id);
       if (!tutorial) return null;
 
       // 로드 도중 다른 경로로 캐시가 채워졌다면 그쪽(더 최신)을 유지한다.
@@ -226,7 +227,7 @@ export const useTutorialStore = create<TutorialState>()((set, get) => {
           summaries: state.summaries.filter((s) => s.id !== id),
         };
       });
-      return enqueueWrite(() => repo.deleteTutorial(id));
+      return enqueueWrite(() => getTutorialRepository().deleteTutorial(id));
     },
 
     addSteps(id, steps) {
