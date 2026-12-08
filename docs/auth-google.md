@@ -18,6 +18,9 @@ npx wrangler d1 create stepguide-auth
 npm run db:migrate:remote
 ```
 
+**스키마**: `@auth/d1-adapter` 는 `accounts.id`, `sessions.id` 등이 필요합니다. `0002_d1_adapter_schema.sql` 적용 전에는 OAuth 콜백 후 `error=Configuration` 이 날 수 있습니다.
+```
+
 로컬 Workers 프리뷰용:
 
 ```bash

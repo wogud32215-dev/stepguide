@@ -1,4 +1,4 @@
-import { D1Adapter, up } from "@auth/d1-adapter";
+import { D1Adapter } from "@auth/d1-adapter";
 import NextAuth from "next-auth";
 
 import type { AuthBindings } from "./auth-env";
@@ -10,12 +10,8 @@ let migratedDb: AuthD1 | null = null;
 
 async function ensureAuthTables(db: AuthD1) {
   if (migratedDb === db) return;
-  try {
-    await up(db);
-    migratedDb = db;
-  } catch (err) {
-    console.warn("[stepguide] auth D1 up()", err);
-  }
+  // 스키마는 migrations/0002_d1_adapter_schema.sql 로 맞춤. up()은 구형 IF NOT EXISTS라 기존 테이블을 고치지 못함.
+  migratedDb = db;
 }
 
 export async function getAuthHandlers(bindings?: AuthBindings, db?: AuthD1) {
